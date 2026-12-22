@@ -1,74 +1,49 @@
-# desafio_rick_and_morty
-[![NPM](https://img.shields.io/npm/l/react)](https://github.com/dimasmikael/desafio_rick_and_morty/blob/master/LICENCE) 
+# Rick and Morty
 
-# Sobre o projeto
+## Sobre o projeto
 
-desafio_rick_and_morty é uma aplicação  mobile, construída para  o processo seletivo da empresa EduQ.
-Esta aplicativo consome a  API rickandmortyapi.com para trazer a informações dos personagens.
-A aplicação consiste em uma listagem dos personagens de série, aonde é possível clicar na foto do personagem e ver mais informações detalhadas.
-
+Aplicativo mobile em Flutter, construído para o processo seletivo da empresa EduQ.
+Consome a API [rickandmortyapi.com](https://rickandmortyapi.com) e lista os personagens da série. Ao tocar na foto de um personagem, é possível ver mais detalhes.
 
 ## Layout mobile
-![Mobile 1](https://github.com/dimasmikael/desafio_rick_and_morty/blob/master/lib/screenshots/Screenshot_homeview.png) 
-![Mobile 2](https://github.com/dimasmikael/desafio_rick_and_morty/blob/master/lib/screenshots/Screenshot_detailsview.png)
 
+![Tela inicial](https://github.com/dimasmikael/desafio_rick_and_morty/blob/master/lib/screenshots/Screenshot_homeview.png)
+![Tela de detalhes](https://github.com/dimasmikael/desafio_rick_and_morty/blob/master/lib/screenshots/Screenshot_detailsview.png)
 
-# Tecnologias utilizadas
+## Tecnologias utilizadas
 
-As seguintes ferramentas foram usadas na construção do projeto:
-### Pacotes e ferramentas utilizadas
-<table>
-  <tr>
-    <td>Flutter</td>
-    <td>Dart</td>
-    <td>Android Studio</td>
-  </tr>
-  <tr>
-    <td>3</td>
-    <td>2.17.6</td>
-    <td>Android Studio Chipmunk | 2021.2 1 Patch 1</td>
-  </tr>
-</table>
+| Flutter | Dart | Android Studio |
+|---|---|---|
+| 3 | 2.17.6 | Chipmunk 2021.2.1 Patch 1 |
 
-* [cached_network_image](https://pub.dev/packages/cached_network_image)
-* [flutter_spinkit](https://pub.dev/packages/flutter_spinkit)
-* [google_fonts](https://pub.dev/packages/google_fonts) 
-* [graphql_flutter](https://pub.dev/packages/graphql_flutter)
+Pacotes:
 
-
-
-```bash
+- [cached_network_image](https://pub.dev/packages/cached_network_image)
+- [flutter_spinkit](https://pub.dev/packages/flutter_spinkit)
+- [google_fonts](https://pub.dev/packages/google_fonts)
+- [graphql_flutter](https://pub.dev/packages/graphql_flutter)
 
 ## Como usar
 
-**Passo 1:**
+1. Clone o repositório:
 
-Baixe ou clone este repositório usando o link abaixo:
+   ```bash
+   git clone https://github.com/dimasmikael/desafio_rick_and_morty.git
+   ```
 
+2. Abra a pasta do projeto no Android Studio ou no VS Code.
+3. Instale as dependências:
 
-https://github.com/dimasmikael/desafio_rick_and_morty.git
+   ```bash
+   flutter pub get
+   ```
 
+4. Execute o projeto:
 
-**Passo 2:**
+   ```bash
+   flutter run
+   ```
 
-Abra a pasta do  projeto na sua IDE.
+## Autor
 
-Android Studio ->File ->Open- localize a abra a pasta do projeto.
-VsCode ->File ->Open folder- localize a abra a pasta do projeto.
-
-**Passo 3:**
-
-Execute o seguinte comando no console para obter as dependências necessárias:
-flutter pub get 
-
-**Passo 4:**
-Execute o seguinte comando no console para executar o projeto:
-flutter run
-
-```
- 
-# Autor
-Dimas Mikael
-#Linkedin
-www.linkedin.com/in/dimasmikaelsouza
-```
+Dimas Mikael · [LinkedIn](https://www.linkedin.com/in/dimasmikaelsouza)
