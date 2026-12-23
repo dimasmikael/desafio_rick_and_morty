@@ -1,48 +1,58 @@
 # Rick and Morty
 
-## Sobre o projeto
+App Flutter que lista os personagens da série pela API pública GraphQL [rickandmortyapi.com](https://rickandmortyapi.com) e mostra os detalhes de cada um. Foi feito em 2022 para o processo seletivo da EduQ e atualizado em 2026 para rodar no Flutter atual.
 
-Aplicativo mobile em Flutter, construído para o processo seletivo da empresa EduQ.
-Consome a API [rickandmortyapi.com](https://rickandmortyapi.com) e lista os personagens da série. Ao tocar na foto de um personagem, é possível ver mais detalhes.
+| Lista | Detalhes |
+|:---:|:---:|
+| <img src="lib/screenshots/Screenshot_homeview.png" width="260" alt="Lista horizontal de personagens com campo de busca"> | <img src="lib/screenshots/Screenshot_detailsview.png" width="260" alt="Detalhes do personagem Rick Sanchez"> |
 
-## Layout mobile
+## O que faz
 
-![Tela inicial](https://github.com/dimasmikael/desafio_rick_and_morty/blob/master/lib/screenshots/Screenshot_homeview.png)
-![Tela de detalhes](https://github.com/dimasmikael/desafio_rick_and_morty/blob/master/lib/screenshots/Screenshot_detailsview.png)
+- Lista os personagens e carrega a página seguinte ao chegar ao fim da rolagem
+- Filtra por nome ou status entre os personagens já carregados
+- Mostra gênero, status e localização na tela de detalhes
+- Guarda as imagens em cache
 
-## Tecnologias utilizadas
+## Arquitetura
 
-| Flutter | Dart | Android Studio |
-|---|---|---|
-| 3 | 2.17.6 | Chipmunk 2021.2.1 Patch 1 |
+```mermaid
+flowchart LR
+    V["Telas (HomeView, DetailsCharacterView)"] --> C[CharacterController]
+    C --> G["Cliente GraphQL (graphql_flutter)"]
+    G --> API[(rickandmortyapi.com)]
+    C --> M[CharacterModel / LocationModel]
+    M --> V
+    V --> S["Serviços compartilhados: alerta, loading, cores"]
+```
 
-Pacotes:
+```
+lib/
+├── controllers/   # busca e conversão dos personagens
+├── models/        # CharacterModel e LocationModel
+├── views/         # lista e detalhes
+└── shared/        # cliente GraphQL, barra, cartões, imagem, estilos
+```
 
-- [cached_network_image](https://pub.dev/packages/cached_network_image)
-- [flutter_spinkit](https://pub.dev/packages/flutter_spinkit)
-- [google_fonts](https://pub.dev/packages/google_fonts)
-- [graphql_flutter](https://pub.dev/packages/graphql_flutter)
+## O que eu faria diferente hoje
 
-## Como usar
+- **Estado fora da tela.** A `HomeView` controla paginação, carregamento e erro com `setState`. Eu usaria Cubit, com estados explícitos.
+- **Cliente injetado.** O controller cria o próprio cliente, e os testes dependem da API real. Com injeção, eles rodariam sem rede e cobririam erros.
+- **Paginação protegida.** Hoje nada impede duas cargas ao mesmo tempo nem detecta a última página.
+- **Busca no servidor.** O filtro só enxerga o que já foi carregado.
+- **Layout.** Trocar o cálculo próprio de tamanhos por `LayoutBuilder` e migrar para Material 3.
+- **CI.** Rodar análise e testes a cada push.
 
-1. Clone o repositório:
+## Como rodar
 
-   ```bash
-   git clone https://github.com/dimasmikael/desafio_rick_and_morty.git
-   ```
+Testado com Flutter 3.47.7.
 
-2. Abra a pasta do projeto no Android Studio ou no VS Code.
-3. Instale as dependências:
-
-   ```bash
-   flutter pub get
-   ```
-
-4. Execute o projeto:
-
-   ```bash
-   flutter run
-   ```
+```bash
+git clone https://github.com/dimasmikael/desafio_rick_and_morty.git
+cd desafio_rick_and_morty
+flutter pub get
+flutter test
+flutter run
+```
 
 ## Autor
 
