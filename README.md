@@ -1,5 +1,7 @@
 # Rick and Morty
 
+[![CI](https://github.com/dimasmikael/desafio_rick_and_morty/actions/workflows/ci.yml/badge.svg)](https://github.com/dimasmikael/desafio_rick_and_morty/actions/workflows/ci.yml)
+
 App Flutter que lista os personagens da série pela API pública GraphQL [rickandmortyapi.com](https://rickandmortyapi.com) e mostra os detalhes de cada um. Foi feito em 2022 para o processo seletivo da EduQ e atualizado em 2026 para rodar no Flutter atual.
 
 | Lista | Detalhes |
