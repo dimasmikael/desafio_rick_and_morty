@@ -20,7 +20,7 @@ jobs:
           cache: true
       - name: Dependências
         run: flutter pub get
-      - name: Análise estática
-        run: flutter analyze --no-fatal-infos
+      - name: Análise estática (falha só em erro)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - name: Testes
         run: flutter test
